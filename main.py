@@ -1,8 +1,11 @@
 from app.agents.pm_agent import PMAgent
-from app.graph.state import ProjectState
-from app.models.state_models import ClarificationItem
 from app.agents.architect_agent import ArchitectAgent
 from app.agents.scrum_agent import ScrumAgent
+from app.agents.reviewer_agent import ReviewerAgent
+
+from app.graph.state import ProjectState
+from app.models.state_models import ClarificationItem
+
 
 def main():
 
@@ -26,18 +29,24 @@ def main():
 
     architect_agent = ArchitectAgent()
     updated_state = architect_agent.run(updated_state)
+
     scrum_agent = ScrumAgent()
     updated_state = scrum_agent.run(updated_state)
 
-    print("\n===== GENERATED EPICS =====\n")
+    reviewer_agent = ReviewerAgent()
+    updated_state = reviewer_agent.run(updated_state)
 
+    print("\n===== GENERATED EPICS =====\n")
     for epic in updated_state.outputs.epics:
         print(epic)
 
     print("\n===== GENERATED USER STORIES =====\n")
-
     for story in updated_state.outputs.user_stories:
         print(story)
+
+    print("\n===== REVIEW =====\n")
+    print(updated_state.outputs.review)
+
 
 if __name__ == "__main__":
     main()
