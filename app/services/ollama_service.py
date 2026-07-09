@@ -17,9 +17,13 @@ class OllamaService:
             "model": self.model,
             "prompt": prompt,
             "stream": False,
+            "options": {
+                "temperature": 0.2,
+                "num_predict": 1200,
+            },
         }
 
-        response = requests.post(url, json=payload, timeout=180)
+        response = requests.post(url, json=payload, timeout=550)
         response.raise_for_status()
 
         return response.json()["response"]

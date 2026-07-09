@@ -3,49 +3,61 @@ from app.graph.state import ProjectState
 from app.models.state_models import (
     Epic,
     UserStory,
-    Sprint,
 )
+
+
 class ScrumAgent(BaseAgent):
     """
-    Generates Scrum artifacts from the PRD.
+    Scrum Agent
+
+    Responsibilities
+
+    1. Generate Epics
+    2. Generate User Stories
+    3. Store Pydantic models
     """
 
     def __init__(self):
         super().__init__()
 
+    # -------------------------------------------------
+    # EPICS
+    # -------------------------------------------------
+
     def generate_epics(
         self,
         state: ProjectState,
     ):
+
         prd = state.outputs.prd
 
         prompt = f"""
-    You are an experienced Scrum Master.
+You are an experienced Scrum Master.
 
-    Project Overview:
-    {prd.overview}
+Project Overview:
+{prd.overview}
 
-    Core Features:
-    {chr(10).join(f"- {feature}" for feature in prd.core_features)}
+Core Features:
+{chr(10).join(f"- {feature}" for feature in prd.core_features)}
 
-    Return ONLY valid JSON.
+Return ONLY valid JSON.
 
-    {{
-        "epics":[
-            {{
-                "name":"",
-                "description":""
-            }}
-        ]
-    }}
+{{
+    "epics":[
+        {{
+            "name":"",
+            "description":""
+        }}
+    ]
+}}
 
-    Rules:
+Rules:
 
-    - Generate EXACTLY 4 epics.
-    - Each epic should represent one major development area.
-    - Keep descriptions under 20 words.
-    - Return ONLY JSON.
-    """
+- Generate EXACTLY 4 epics.
+- Each epic represents one major feature area.
+- Description under 20 words.
+- Return ONLY JSON.
+"""
 
         response = self.generate(prompt)
 
@@ -53,7 +65,11 @@ class ScrumAgent(BaseAgent):
         print(response)
 
         return self.llm.parse_json_response(response)
-    
+
+    # -------------------------------------------------
+    # BUILD EPIC
+    # -------------------------------------------------
+
     def build_epic(
         self,
         data,
@@ -75,60 +91,66 @@ class ScrumAgent(BaseAgent):
             ),
 
         )
-    
+
+    # -------------------------------------------------
+    # USER STORIES
+    # -------------------------------------------------
+
     def generate_user_stories(
         self,
         epics: list[Epic],
     ):
+
         epic_text = "\n".join(
             f"- {epic.name}: {epic.description}"
             for epic in epics
         )
 
         prompt = f"""
-    You are an experienced Scrum Master.
+You are an experienced Scrum Master.
 
-    Project Epics:
+Project Epics
 
-    {epic_text}
+{epic_text}
 
-    Generate ONLY valid JSON.
+Return ONLY valid JSON.
 
-    Return this structure:
+{{
+    "user_stories":[
+        {{
+            "id":"US-1",
+            "title":"",
+            "description":"",
+            "acceptance_criteria":[],
+            "priority":"Medium",
+            "story_points":3,
+            "epic":""
+        }}
+    ]
+}}
 
-    {{
-        "user_stories":[
-            {{
-                "id":"US-1",
-                "title":"",
-                "description":"",
-                "acceptance_criteria":[],
-                "priority":"Medium",
-                "story_points":3,
-                "epic":""
-            }}
-        ]
-    }}
+Rules
 
-    Rules:
-
-    - Generate EXACTLY ONE user story for EACH epic.
-    - Every user story MUST reference one of the epic names exactly.
-    - acceptance_criteria must contain EXACTLY 3 short strings.
-    - priority must be Low, Medium or High.
-    - story_points must be an integer.
-    - Return ONLY JSON.
-    Each description must be under 25 words.
-    Each acceptance criterion must be under 10 words.
-    Keep every field concise.
-    """
-
+- Generate EXACTLY ONE user story for EACH epic.
+- Total stories must be EXACTLY 4.
+- Every story MUST belong to one of the given epics.
+- epic field MUST exactly match one epic name.
+- acceptance_criteria must contain EXACTLY 3 strings.
+- priority must be Low, Medium or High.
+- story_points must be integer.
+- Description under 20 words.
+- Return ONLY JSON.
+"""
         response = self.generate(prompt)
 
         print("\n===== USER STORIES =====\n")
         print(response)
 
         return self.llm.parse_json_response(response)
+    
+    # -------------------------------------------------
+    # BUILD USER STORY
+    # -------------------------------------------------
 
     def build_user_story(
         self,
@@ -136,9 +158,6 @@ class ScrumAgent(BaseAgent):
         index,
         epic_name,
     ):
-        """
-        Normalize user story JSON returned by the LLM.
-        """
 
         if isinstance(data, str):
 
@@ -163,7 +182,10 @@ class ScrumAgent(BaseAgent):
 
         points = data.get(
             "story_points",
-            data.get("points", 3),
+            data.get(
+                "points",
+                3,
+            ),
         )
 
         try:
@@ -211,35 +233,45 @@ class ScrumAgent(BaseAgent):
             ),
         )
 
+    # -------------------------------------------------
+    # RUN
+    # -------------------------------------------------
+
     def run(
         self,
         state: ProjectState,
     ) -> ProjectState:
 
-        # -------------------------
-        # Generate Epics
-        # -------------------------
+        # ==========================================
+        # STEP 1 : EPICS
+        # ==========================================
 
         epic_data = self.generate_epics(state)
 
         epics = []
 
-        for item in epic_data["epics"]:
+        for item in epic_data.get("epics", []):
+
             epics.append(
                 self.build_epic(item)
             )
 
         state.outputs.epics = epics
 
-        # -------------------------
-        # Generate User Stories
-        # -------------------------
+        print("\n===== GENERATED EPICS =====\n")
+
+        for epic in epics:
+            print(epic)
+
+        # ==========================================
+        # STEP 2 : USER STORIES (ONE LLM CALL)
+        # ==========================================
 
         story_data = self.generate_user_stories(epics)
 
         stories = []
 
-        for i, story in enumerate(
+        for index, story in enumerate(
             story_data.get("user_stories", []),
             start=1,
         ):
@@ -248,12 +280,20 @@ class ScrumAgent(BaseAgent):
 
                 self.build_user_story(
                     story,
-                    i,
-                    story.get("epic", ""),
+                    index,
+                    story.get(
+                        "epic",
+                        "",
+                    ),
                 )
 
             )
 
         state.outputs.user_stories = stories
+
+        print("\n===== GENERATED USER STORIES =====\n")
+
+        for story in stories:
+            print(story)
 
         return state
