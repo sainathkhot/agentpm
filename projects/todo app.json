@@ -1,0 +1,371 @@
+{
+    "idea": "build a basic todo app for college sudents",
+    "clarifications": [],
+    "context": {
+        "project_name": "todo app",
+        "project_description": null,
+        "target_users": null,
+        "problem_statement": null
+    },
+    "outputs": {
+        "prd": {
+            "overview": "A simple, user-friendly to-do app designed specifically for college students. It helps them manage their daily tasks, assignments, and deadlines efficiently.",
+            "problem_statement": "College students often struggle with time management and organization, leading to missed deadlines and increased stress.",
+            "goals": [
+                "To help college students manage their daily tasks efficiently.",
+                "To improve time management skills among students.",
+                "To provide a platform for students to collaborate on group projects.",
+                "To reduce the stress of forgetting important deadlines and assignments.",
+                "To encourage healthy habits by setting reminders for breaks and self-care."
+            ],
+            "user_personas": [
+                "College Students",
+                "Faculty Members"
+            ],
+            "core_features": [
+                "Task Creation and Management",
+                "Reminders and Notifications",
+                "Collaboration Tools",
+                "Deadline Tracking",
+                "Time Blocking and Scheduling",
+                "Progress Tracking",
+                "Integration with Academic Calendars",
+                "Feedback and Rating System for Tasks"
+            ],
+            "functional_requirements": [
+                {
+                    "id": 1,
+                    "description": "The app should allow users to add new tasks with a title and description."
+                },
+                {
+                    "id": 2,
+                    "description": "Users should be able to mark tasks as completed or pending."
+                },
+                {
+                    "id": 3,
+                    "description": "Tasks should have a due date field that can be set by the user."
+                },
+                {
+                    "id": 4,
+                    "description": "Users should be able to edit and delete existing tasks."
+                },
+                {
+                    "id": 5,
+                    "description": "The app should display tasks in a list, sorted by due date or completion status."
+                }
+            ],
+            "non_functional_requirements": [
+                {
+                    "id": 1,
+                    "description": "The app should be accessible on both mobile and web platforms."
+                },
+                {
+                    "id": 2,
+                    "description": "The user interface should be intuitive and easy to navigate."
+                },
+                {
+                    "id": 3,
+                    "description": "The app should have a responsive design that adapts to different screen sizes."
+                },
+                {
+                    "id": 4,
+                    "description": "Data entered by users should be securely stored and protected against unauthorized access."
+                },
+                {
+                    "id": 5,
+                    "description": "The app should load quickly and efficiently, providing a smooth user experience."
+                }
+            ]
+        },
+        "architecture": {
+            "architecture_overview": "The architecture is designed to provide a seamless user experience for college students managing their daily tasks. It consists of a responsive frontend, a robust backend, and a scalable database system. The application also integrates with external academic calendars for better synchronization and collaboration tools for group task management.",
+            "frontend": {
+                "technology": "React.js",
+                "description": "The frontend is built using React.js to ensure a fast and interactive user interface. It provides a clean, intuitive design that allows users to easily create, edit, and manage tasks."
+            },
+            "backend": {
+                "technology": "Node.js with Express.js",
+                "description": "The backend is developed using Node.js with the Express.js framework for handling server requests and managing business logic. It ensures efficient task management and data processing."
+            },
+            "database": {
+                "technology": "MongoDB",
+                "description": "A NoSQL database, MongoDB, is used to store user tasks, reminders, and other relevant data. Its flexibility allows for easy scaling and management of the application's data."
+            },
+            "ai_components": [
+                "Natural Language Processing (NLP) for task description analysis"
+            ],
+            "external_services": [
+                {
+                    "service_name": "Google Calendar API",
+                    "description": "Integrates with Google Calendar to allow users to synchronize their tasks with their academic schedules."
+                },
+                {
+                    "service_name": "Slack API",
+                    "description": "Provides collaboration tools for group task management and communication among team members."
+                }
+            ]
+        },
+        "database_schema": {
+            "overview": "The database schema for the to-do app includes three main tables: Users, Tasks, and Collaborations. The Users table stores user information, the Tasks table manages individual tasks, and the Collaborations table facilitates group task management.",
+            "tables": [
+                {
+                    "name": "Users",
+                    "columns": [
+                        {
+                            "name": "user_id",
+                            "type": "VARCHAR(50)",
+                            "nullable": false
+                        },
+                        {
+                            "name": "username",
+                            "type": "VARCHAR(100)",
+                            "nullable": false
+                        },
+                        {
+                            "name": "email",
+                            "type": "VARCHAR(255)",
+                            "nullable": false
+                        },
+                        {
+                            "name": "password_hash",
+                            "type": "VARCHAR(255)",
+                            "nullable": false
+                        }
+                    ],
+                    "primary_key": "user_id",
+                    "foreign_keys": []
+                },
+                {
+                    "name": "Tasks",
+                    "columns": [
+                        {
+                            "name": "task_id",
+                            "type": "VARCHAR(50)",
+                            "nullable": false
+                        },
+                        {
+                            "name": "user_id",
+                            "type": "VARCHAR(50)",
+                            "nullable": false
+                        },
+                        {
+                            "name": "title",
+                            "type": "VARCHAR(255)",
+                            "nullable": false
+                        },
+                        {
+                            "name": "description",
+                            "type": "TEXT",
+                            "nullable": false
+                        },
+                        {
+                            "name": "deadline",
+                            "type": "DATETIME",
+                            "nullable": false
+                        },
+                        {
+                            "name": "status",
+                            "type": "VARCHAR(20)",
+                            "nullable": false
+                        }
+                    ],
+                    "primary_key": "task_id",
+                    "foreign_keys": [
+                        {
+                            "table": "Users",
+                            "column": "user_id"
+                        }
+                    ]
+                },
+                {
+                    "name": "Collaborations",
+                    "columns": [
+                        {
+                            "name": "collab_id",
+                            "type": "VARCHAR(50)",
+                            "nullable": false
+                        },
+                        {
+                            "name": "task_id",
+                            "type": "VARCHAR(50)",
+                            "nullable": false
+                        },
+                        {
+                            "name": "user_id",
+                            "type": "VARCHAR(50)",
+                            "nullable": false
+                        }
+                    ],
+                    "primary_key": "collab_id",
+                    "foreign_keys": [
+                        {
+                            "table": "Tasks",
+                            "column": "task_id"
+                        },
+                        {
+                            "table": "Users",
+                            "column": "user_id"
+                        }
+                    ]
+                }
+            ]
+        },
+        "api_design": {
+            "endpoints": [
+                {
+                    "method": "POST",
+                    "path": "/tasks",
+                    "description": "Create a new task."
+                },
+                {
+                    "method": "GET",
+                    "path": "/tasks",
+                    "description": "Retrieve all tasks for the authenticated user."
+                },
+                {
+                    "method": "GET",
+                    "path": "/tasks/:id",
+                    "description": "Retrieve a specific task by ID."
+                },
+                {
+                    "method": "PUT",
+                    "path": "/tasks/:id",
+                    "description": "Update an existing task."
+                },
+                {
+                    "method": "DELETE",
+                    "path": "/tasks/:id",
+                    "description": "Delete a task."
+                },
+                {
+                    "method": "POST",
+                    "path": "/reminders",
+                    "description": "Create a new reminder for a task."
+                },
+                {
+                    "method": "GET",
+                    "path": "/notifications",
+                    "description": "Retrieve all notifications for the authenticated user."
+                }
+            ]
+        },
+        "epics": [
+            {
+                "name": "Task Creation and Management",
+                "description": "Enable users to create, edit, and delete tasks easily."
+            },
+            {
+                "name": "Reminders and Notifications",
+                "description": "Set reminders for tasks and receive notifications at specified times."
+            },
+            {
+                "name": "Collaboration Tools",
+                "description": "Allow users to share tasks with others and collaborate in real-time."
+            },
+            {
+                "name": "Deadline Tracking",
+                "description": "Monitor task deadlines and get alerts when approaching or missing them."
+            }
+        ],
+        "user_stories": [
+            {
+                "id": "US-1",
+                "title": "Create a new task",
+                "description": "As a user, I want to create a new task easily so that I can manage my work efficiently.",
+                "acceptance_criteria": [
+                    "Task creation form is intuitive and easy to use",
+                    "New tasks are saved correctly in the system",
+                    "User receives confirmation of successful task creation"
+                ],
+                "priority": "Medium",
+                "story_points": 3,
+                "epic": "Task Creation and Management"
+            },
+            {
+                "id": "US-2",
+                "title": "Set reminders for tasks",
+                "description": "As a user, I want to set reminders for tasks so that I don't forget important deadlines.",
+                "acceptance_criteria": [
+                    "Reminders can be set for specific times",
+                    "User receives notifications when the reminder time is reached",
+                    "Reminders are easily editable or deletable"
+                ],
+                "priority": "Medium",
+                "story_points": 3,
+                "epic": "Reminders and Notifications"
+            },
+            {
+                "id": "US-3",
+                "title": "Share tasks with others",
+                "description": "As a user, I want to share tasks with others so that they can collaborate on the same task.",
+                "acceptance_criteria": [
+                    "Task sharing feature is intuitive",
+                    "Shared tasks are visible to designated users",
+                    "Collaborators can update and comment on shared tasks"
+                ],
+                "priority": "Medium",
+                "story_points": 3,
+                "epic": "Collaboration Tools"
+            },
+            {
+                "id": "US-4",
+                "title": "Monitor task deadlines",
+                "description": "As a user, I want to monitor task deadlines so that I can stay on top of my work.",
+                "acceptance_criteria": [
+                    "Task deadlines are clearly displayed",
+                    "User receives alerts when approaching or missing deadlines",
+                    "Deadlines can be extended or rescheduled"
+                ],
+                "priority": "Medium",
+                "story_points": 3,
+                "epic": "Deadline Tracking"
+            }
+        ],
+        "sprint_plan": [
+            {
+                "sprint_number": 1,
+                "goal": "Implement basic task management features",
+                "user_story_ids": [
+                    "US-1",
+                    "US-2"
+                ]
+            },
+            {
+                "sprint_number": 2,
+                "goal": "Enhance collaboration and monitoring capabilities",
+                "user_story_ids": [
+                    "US-3",
+                    "US-4"
+                ]
+            }
+        ],
+        "review": {
+            "overall_score": 7.0,
+            "strengths": [
+                "The project has a clear problem statement and user stories that align with the needs of college students.",
+                "The architecture is well-defined, with a responsive frontend, robust backend, and scalable database system, which provides a solid foundation for the application.",
+                "Integration with external academic calendars and collaboration tools enhances the functionality and usability of the app.",
+                "The epics are specific and cover all major aspects of task management, reminders, notifications, and collaboration."
+            ],
+            "weaknesses": [
+                "There is no mention of user authentication or security measures, which could be a significant concern for college students' personal information.",
+                "The project does not specify how the application will handle data privacy and compliance with academic institutions' policies.",
+                "The user stories are somewhat vague and lack specific details on the UI/UX design and interaction flow.",
+                "There is no clear timeline or milestones provided, which could lead to delays in development."
+            ],
+            "recommendations": [
+                "Implement robust security measures, including user authentication and data encryption, to protect students' personal information.",
+                "Specify how the application will handle data privacy and compliance with academic institutions' policies to ensure legal and ethical use of student data.",
+                "Provide more detailed user stories that include specific UI/UX design and interaction flow to guide the development team effectively.",
+                "Establish a clear timeline and milestones to ensure that the project stays on track and meets its deadlines."
+            ]
+        },
+        "human_review": null
+    },
+    "workflow": {
+        "current_stage": "sprint",
+        "confidence_score": 0.0,
+        "approval_status": false,
+        "waiting_for_approval": false
+    }
+}

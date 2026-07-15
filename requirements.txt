@@ -12,3 +12,4 @@ requests
 rich
 requests
 python-dotenv
+# pip install langgraph-checkpoint

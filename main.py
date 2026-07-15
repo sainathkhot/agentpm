@@ -41,12 +41,27 @@ def main():
     # sprint_agent = SprintPlannerAgent()
     # updated_state = sprint_agent.run(updated_state)
 
-    result = workflow.invoke(state)
+    config = {
+        "configurable": {
+            "thread_id": "project_001",
+        }
+    }
+
+    result = workflow.invoke(
+        state,
+        config=config,
+    )
 
     print(type(result))
 
     updated_state = ProjectState.model_validate(result)
+    from app.storage.project_store import ProjectStore
 
+    ProjectStore.save(
+        updated_state,
+        "todo_app",
+    )
+    
     print("\n===== GENERATED EPICS =====\n")
     for epic in updated_state.outputs.epics:
         print(epic)

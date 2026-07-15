@@ -1,7 +1,6 @@
 from langgraph.graph import StateGraph, END
 
 from app.graph.state import ProjectState    
-from app.graph.router import approval_router
 from app.graph.human_node import human_review_node
 
 from app.agents.pm_agent import PMAgent
@@ -9,7 +8,7 @@ from app.agents.architect_agent import ArchitectAgent
 from app.agents.scrum_agent import ScrumAgent
 from app.agents.reviewer_agent import ReviewerAgent
 from app.agents.sprint_planner_agent import SprintPlannerAgent
-
+from app.persistence.checkpointer import memory
 
 
 pm = PMAgent()
@@ -62,20 +61,18 @@ builder.add_node("human_review", human_review_node)
 
 builder.set_entry_point("pm")
 
-builder.add_edge("pm", "human_review")
-
-builder.add_conditional_edges(
-    "human_review",
-    approval_router,
-    {
-        "approved": "architect",
-        "rejected": "pm",
-    },
-)
-
+builder.add_edge("pm", "architect")
 builder.add_edge("architect", "scrum")
 builder.add_edge("scrum", "reviewer")
-builder.add_edge("reviewer","sprint")
+builder.add_edge("reviewer", "human_review")
+
+builder.add_edge(
+    "human_review",
+    "sprint",
+)
+
 builder.add_edge("sprint", END)
 
-workflow = builder.compile()
+workflow = builder.compile(
+    checkpointer=memory,
+)

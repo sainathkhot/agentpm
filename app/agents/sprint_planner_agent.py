@@ -87,12 +87,12 @@ Rules
         self,
         state: ProjectState,
     ) -> ProjectState:
-
+        print("\n===== ENTERED SPRINT AGENT =====\n")
         sprint_data = self.generate_sprint_plan(state)
 
         sprints = []
 
-        for sprint in sprint_data["sprints"]:
+        for sprint in sprint_data.get("sprints", []):
 
             sprints.append(
 
@@ -103,5 +103,5 @@ Rules
             )
 
         state.outputs.sprint_plan = sprints
-
+        print("\n===== FINISHED SPRINT AGENT =====\n")
         return state
