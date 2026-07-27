@@ -1,10 +1,11 @@
 import json
 from app.services.ollama_service import OllamaService
-
+# from app.services.openrouter_service import OpenRouterService
 
 class LLMService:
     def __init__(self):
         self.provider = OllamaService()
+        # self.provider = OpenRouterService()
 
     def generate(self, prompt: str) -> str:
         return self.provider.generate(prompt)

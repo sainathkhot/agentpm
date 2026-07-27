@@ -1,0 +1,431 @@
+{
+    "idea": "todo react dark theme for students",
+    "clarifications": [],
+    "context": {
+        "project_name": "test",
+        "project_description": null,
+        "target_users": null,
+        "problem_statement": null
+    },
+    "outputs": {
+        "prd": {
+            "overview": "A lightweight React-based todo application featuring a dark theme designed specifically for students, providing a distraction\u2011free interface to manage assignments, study schedules, and personal tasks.",
+            "problem_statement": "Students often find it difficult to stay organized and focused due to cluttered interfaces and bright, distracting designs. There is a need for a simple, dark-themed todo app that helps them prioritize tasks, track deadlines, and maintain concentration while studying.",
+            "goals": [
+                "Provide a clean, eye\u2011friendly interface that reduces eye strain for students during long study sessions.",
+                "Enable quick and intuitive task management to help students stay organized and meet deadlines.",
+                "Encourage consistent use of the app by offering simple, habit\u2011forming features such as reminders and progress tracking.",
+                "Ensure the application is lightweight and responsive across devices commonly used by students.",
+                "Facilitate easy integration of study schedules with task deadlines to support academic planning."
+            ],
+            "user_personas": [
+                "College Students",
+                "High School Students"
+            ],
+            "core_features": [
+                "Dark theme UI with adjustable contrast settings.",
+                "Create, read, update, and delete tasks (CRUD) with a minimal form.",
+                "Assign due dates and times to tasks for deadline tracking.",
+                "Set priority levels (e.g., low, medium, high) to visually distinguish tasks.",
+                "Organize tasks into categories or tags for better grouping.",
+                "Schedule reminders or notifications for upcoming deadlines.",
+                "Sync tasks across devices using a lightweight backend or local storage."
+            ],
+            "functional_requirements": [
+                {
+                    "id": "REQ-1",
+                    "description": "User authentication and role-based access control for students"
+                },
+                {
+                    "id": "REQ-2",
+                    "description": "Create, read, update, and delete (CRUD) todo items"
+                },
+                {
+                    "id": "REQ-3",
+                    "description": "Mark todo items as completed or pending"
+                },
+                {
+                    "id": "REQ-4",
+                    "description": "Set due dates and priority levels for todo items"
+                },
+                {
+                    "id": "REQ-5",
+                    "description": "Filter and sort todo items by status, due date, and priority"
+                },
+                {
+                    "id": "REQ-6",
+                    "description": "Toggle between light and dark themes with persistence across sessions"
+                },
+                {
+                    "id": "REQ-7",
+                    "description": "Responsive UI that works on mobile, tablet, and desktop devices"
+                },
+                {
+                    "id": "REQ-8",
+                    "description": "Real-time synchronization of todo items across multiple devices"
+                },
+                {
+                    "id": "REQ-9",
+                    "description": "Email or push notifications for upcoming due dates"
+                },
+                {
+                    "id": "REQ-10",
+                    "description": "Export and import todo lists in JSON or CSV format"
+                }
+            ],
+            "non_functional_requirements": [
+                {
+                    "id": "REQ-1",
+                    "description": "Performance: page load time under 2 seconds on standard broadband"
+                },
+                {
+                    "id": "REQ-2",
+                    "description": "Scalability: support at least 10,000 concurrent users"
+                },
+                {
+                    "id": "REQ-3",
+                    "description": "Security: use HTTPS, JWT authentication, and OWASP best practices"
+                },
+                {
+                    "id": "REQ-4",
+                    "description": "Accessibility: WCAG 2.1 AA compliance, keyboard navigation, screen reader support"
+                },
+                {
+                    "id": "REQ-5",
+                    "description": "Maintainability: modular React components, TypeScript, and comprehensive unit tests"
+                },
+                {
+                    "id": "REQ-6",
+                    "description": "Reliability: 99.9% uptime with automated backups"
+                },
+                {
+                    "id": "REQ-7",
+                    "description": "Usability: intuitive UI with consistent design patterns"
+                },
+                {
+                    "id": "REQ-8",
+                    "description": "Internationalization: support for at least two languages (e.g., English and Spanish)"
+                },
+                {
+                    "id": "REQ-9",
+                    "description": "Compliance: GDPR and FERPA compliance for student data handling"
+                }
+            ]
+        },
+        "architecture": {
+            "architecture_overview": "A modular, client\u2011centric architecture where a React front\u2011end communicates with a lightweight Node.js/Express back\u2011end via REST and WebSocket APIs. Data is persisted in a PostgreSQL database accessed through Prisma. Real\u2011time synchronization is achieved with Socket.io. Authentication and role\u2011based access are handled by Firebase Auth. Email and push notifications are sent via SendGrid and Firebase Cloud Messaging. The app supports offline usage with IndexedDB and syncs changes when connectivity is restored.",
+            "frontend": {
+                "technology": "React (TypeScript) with Vite, Tailwind CSS, and Zustand for state management",
+                "description": "A responsive, dark\u2011theme UI built with React components, styled using Tailwind CSS. Zustand manages global state including theme, auth, and task list. The front\u2011end consumes REST endpoints for CRUD operations and connects to a Socket.io client for real\u2011time updates."
+            },
+            "backend": {
+                "technology": "Node.js (TypeScript) with Express, Socket.io, Prisma ORM",
+                "description": "An Express server exposing RESTful APIs for task CRUD, authentication verification, and export/import. Socket.io provides real\u2011time push of task changes to all connected clients. Prisma maps TypeScript models to PostgreSQL tables, ensuring type safety and migrations."
+            },
+            "database": {
+                "technology": "PostgreSQL",
+                "description": "A relational database storing users, tasks, categories, and metadata. Indexed for fast queries on due dates, priority, and tags. Hosted on a managed service (e.g., Supabase or AWS RDS) for reliability."
+            },
+            "ai_components": [
+                "AI\u2011based task priority suggestion using simple rule\u2011based scoring",
+                "Natural language processing for parsing task descriptions into due dates and tags"
+            ],
+            "external_services": [
+                {
+                    "service_name": "Firebase Auth",
+                    "description": "Handles user registration, login, and role\u2011based access control."
+                },
+                {
+                    "service_name": "SendGrid",
+                    "description": "Sends email reminders for upcoming due dates."
+                },
+                {
+                    "service_name": "Firebase Cloud Messaging",
+                    "description": "Delivers push notifications to mobile and web clients."
+                }
+            ]
+        },
+        "database_schema": {
+            "overview": "A lightweight React-based todo application with a dark theme, designed for students. It supports CRUD operations, due dates, priorities, categories, reminders, real\u2011time sync via Socket.io, authentication via Firebase Auth, notifications via SendGrid and FCM, offline support with IndexedDB, and data persistence in PostgreSQL accessed through Prisma.",
+            "tables": [
+                {
+                    "name": "users",
+                    "columns": [
+                        {
+                            "name": "id",
+                            "type": "VARCHAR(255)",
+                            "nullable": false
+                        },
+                        {
+                            "name": "email",
+                            "type": "VARCHAR(255)",
+                            "nullable": false
+                        },
+                        {
+                            "name": "display_name",
+                            "type": "VARCHAR(255)",
+                            "nullable": true
+                        },
+                        {
+                            "name": "created_at",
+                            "type": "TIMESTAMP",
+                            "nullable": false
+                        }
+                    ],
+                    "primary_key": "id",
+                    "foreign_keys": []
+                },
+                {
+                    "name": "categories",
+                    "columns": [
+                        {
+                            "name": "id",
+                            "type": "VARCHAR(255)",
+                            "nullable": false
+                        },
+                        {
+                            "name": "name",
+                            "type": "VARCHAR(255)",
+                            "nullable": false
+                        },
+                        {
+                            "name": "user_id",
+                            "type": "VARCHAR(255)",
+                            "nullable": false
+                        }
+                    ],
+                    "primary_key": "id",
+                    "foreign_keys": [
+                        {
+                            "table": "users",
+                            "column": "id"
+                        }
+                    ]
+                },
+                {
+                    "name": "tasks",
+                    "columns": [
+                        {
+                            "name": "id",
+                            "type": "VARCHAR(255)",
+                            "nullable": false
+                        },
+                        {
+                            "name": "user_id",
+                            "type": "VARCHAR(255)",
+                            "nullable": false
+                        },
+                        {
+                            "name": "category_id",
+                            "type": "VARCHAR(255)",
+                            "nullable": true
+                        },
+                        {
+                            "name": "title",
+                            "type": "VARCHAR(255)",
+                            "nullable": false
+                        },
+                        {
+                            "name": "description",
+                            "type": "TEXT",
+                            "nullable": true
+                        },
+                        {
+                            "name": "due_date",
+                            "type": "TIMESTAMP",
+                            "nullable": true
+                        },
+                        {
+                            "name": "priority",
+                            "type": "VARCHAR(50)",
+                            "nullable": false
+                        },
+                        {
+                            "name": "status",
+                            "type": "VARCHAR(50)",
+                            "nullable": false
+                        },
+                        {
+                            "name": "created_at",
+                            "type": "TIMESTAMP",
+                            "nullable": false
+                        },
+                        {
+                            "name": "updated_at",
+                            "type": "TIMESTAMP",
+                            "nullable": false
+                        }
+                    ],
+                    "primary_key": "id",
+                    "foreign_keys": [
+                        {
+                            "table": "users",
+                            "column": "id"
+                        },
+                        {
+                            "table": "categories",
+                            "column": "id"
+                        }
+                    ]
+                }
+            ]
+        },
+        "api_design": {
+            "endpoints": [
+                {
+                    "method": "GET",
+                    "path": "/tasks",
+                    "description": "Retrieve a list of all tasks with optional filters for status, priority, and due date."
+                },
+                {
+                    "method": "POST",
+                    "path": "/tasks",
+                    "description": "Create a new task with title, description, due date, priority, and tags."
+                },
+                {
+                    "method": "GET",
+                    "path": "/tasks/:id",
+                    "description": "Retrieve details of a specific task by its ID."
+                },
+                {
+                    "method": "PUT",
+                    "path": "/tasks/:id",
+                    "description": "Update an existing task's fields such as title, due date, priority, or tags."
+                },
+                {
+                    "method": "DELETE",
+                    "path": "/tasks/:id",
+                    "description": "Delete a task by its ID."
+                },
+                {
+                    "method": "GET",
+                    "path": "/tasks/category/:category",
+                    "description": "Retrieve tasks filtered by a specific category or tag."
+                },
+                {
+                    "method": "POST",
+                    "path": "/tasks/:id/notify",
+                    "description": "Schedule a reminder notification for a task's upcoming deadline."
+                }
+            ]
+        },
+        "epics": [
+            {
+                "name": "Dark Theme UI",
+                "description": "Dark theme UI with adjustable contrast."
+            },
+            {
+                "name": "Task CRUD",
+                "description": "Task CRUD with minimal form."
+            },
+            {
+                "name": "Scheduling & Reminders",
+                "description": "Scheduling, reminders, and notifications."
+            },
+            {
+                "name": "Data Sync",
+                "description": "Sync tasks across devices."
+            }
+        ],
+        "user_stories": [
+            {
+                "id": "US-1",
+                "title": "Implement Dark Theme with Adjustable Contrast",
+                "description": "Provide dark theme toggle and contrast slider for UI.",
+                "acceptance_criteria": [
+                    "User can switch between light and dark themes via a toggle button.",
+                    "User can adjust contrast level using a slider within dark theme.",
+                    "Theme preference persists across sessions."
+                ],
+                "priority": "High",
+                "story_points": 5,
+                "epic": "Dark Theme UI: Dark theme UI with adjustable contrast."
+            },
+            {
+                "id": "US-2",
+                "title": "Create, Read, Update, Delete Tasks with Minimal Form",
+                "description": "Implement CRUD operations for tasks using a streamlined form.",
+                "acceptance_criteria": [
+                    "User can create a new task with title and optional description.",
+                    "User can view task details in a list and individual view.",
+                    "User can edit or delete a task with confirmation prompt."
+                ],
+                "priority": "Medium",
+                "story_points": 3,
+                "epic": "Task CRUD: Task CRUD with minimal form."
+            },
+            {
+                "id": "US-3",
+                "title": "Schedule Tasks and Receive Reminders",
+                "description": "Allow users to set due dates and receive notifications.",
+                "acceptance_criteria": [
+                    "User can assign a due date and time to a task.",
+                    "System sends a reminder notification 15 minutes before due time.",
+                    "User can disable or reschedule reminders."
+                ],
+                "priority": "High",
+                "story_points": 5,
+                "epic": "Scheduling & Reminders: Scheduling, reminders, and notifications."
+            },
+            {
+                "id": "US-4",
+                "title": "Sync Tasks Across Devices",
+                "description": "Ensure tasks are synchronized in real-time across multiple devices.",
+                "acceptance_criteria": [
+                    "Changes to tasks on one device reflect on all connected devices within 5 seconds.",
+                    "Offline edits queue and sync when connectivity restores.",
+                    "Conflict resolution follows last-write-wins strategy."
+                ],
+                "priority": "High",
+                "story_points": 5,
+                "epic": "Data Sync: Sync tasks across devices."
+            }
+        ],
+        "sprint_plan": [
+            {
+                "sprint_number": 1,
+                "goal": "Theme & CRUD",
+                "user_story_ids": [
+                    "US-1",
+                    "US-2"
+                ]
+            },
+            {
+                "sprint_number": 2,
+                "goal": "Scheduling & Sync",
+                "user_story_ids": [
+                    "US-3",
+                    "US-4"
+                ]
+            }
+        ],
+        "review": {
+            "overall_score": 8.0,
+            "strengths": [
+                "Clear problem statement that directly addresses student pain points",
+                "Well-defined architecture with modern, proven technologies (React, Node.js, Prisma, Socket.io)",
+                "Modular design separating UI, business logic, and data persistence",
+                "Inclusion of offline support and real\u2011time sync to enhance user experience"
+            ],
+            "weaknesses": [
+                "Lack of explicit security considerations beyond authentication",
+                "No defined data model or schema details for tasks and schedules",
+                "Absence of a testing strategy (unit, integration, end\u2011to\u2011end)",
+                "Scalability and performance monitoring are not addressed"
+            ],
+            "recommendations": [
+                "Add a security review covering data encryption, input validation, and rate limiting",
+                "Define and document the Prisma schema for tasks, schedules, and user data",
+                "Create a comprehensive testing plan with coverage targets and CI integration",
+                "Plan for scalability by evaluating database indexing, connection pooling, and monitoring tools"
+            ]
+        },
+        "human_review": null
+    },
+    "workflow": {
+        "current_stage": "sprint",
+        "confidence_score": 0.0,
+        "approval_status": false,
+        "waiting_for_approval": false
+    }
+}
