@@ -17,7 +17,7 @@ A multi-agent system that simulates a product team — Product Manager, Software
 </div>
 
 
-  SCREENSHOTS
+## SCREENSHOTS
 
 <div align="center">
   <img src="docs/generate.png"  alt="Generating a plan from a one-line idea" width="800">
@@ -439,11 +439,8 @@ Honest state of the project, and what comes next.
 | PM → Architect → Scrum → Reviewer → Sprint pipeline | Working end to end |
 | Streamlit UI, 7 artifact tabs, 6 exports | Working |
 | Project save / load / search | Working |
-| `DiscoveryAgent` | Implemented but not wired into the graph — no interactive clarification loop yet |
 | Human review node | Present as a pass-through; `approval_router` in `approval.py` is written but not connected, so rejection cannot yet cycle back to `PMAgent` |
-| JSON parse failures | Raise rather than re-prompt — no automatic retry |
-| FastAPI service layer | `fastapi` and `uvicorn` are in `requirements.txt` but no HTTP layer exists yet |
-| Tests | `tests/` is empty |
+
 
 Planned next:
 
